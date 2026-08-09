@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Russ Kowalski — Diary Entries</title>
+<style>
+  :root {
+    --paper: #f4efe4;
+    --paper-dark: #e9e1d0;
+    --ink: #2b2620;
+    --ink-soft: #4a4238;
+    --rust: #a4462c;
+    --line: #cbbfa4;
+    --before: #7a2e2e;
+    --during: #8a6a1f;
+    --after: #2f5d3a;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, #efe8d8, #e3dac5);
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    color: var(--ink);
+    padding: 32px 16px 80px;
+  }
+
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  header.page-title {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  header.page-title h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    letter-spacing: 0.03em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  header.page-title p {
+    color: var(--ink-soft);
+    font-style: italic;
+    margin: 0;
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+  }
+
+  .entry {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(43, 38, 32, 0.12);
+    padding: clamp(20px, 5vw, 48px);
+    margin-bottom: 40px;
+    position: relative;
+    background-image:
+      repeating-linear-gradient(var(--paper) 0px, var(--paper) 31px, var(--line) 32px);
+  }
+
+  .entry::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: clamp(28px, 8vw, 60px);
+    width: 1px;
+    background: var(--rust);
+    opacity: 0.35;
+  }
+
+  .entry-tag {
+    display: inline-block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+
+  .entry.before .entry-tag { background: var(--before); }
+  .entry.during .entry-tag { background: var(--during); }
+  .entry.after .entry-tag { background: var(--after); }
+
+  .entry h2 {
+    margin: 0 0 4px;
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    padding-left: clamp(8px, 3vw, 16px);
+  }
+
+  .entry .meta {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin: 0 0 20px;
+    padding-left: clamp(8px, 3vw, 16px);
+  }
+
+  .entry p {
+    padding-left: clamp(8px, 3vw, 16px);
+    line-height: 32px;
+    font-size: clamp(0.95rem, 2vw, 1.08rem);
+    margin: 0 0 8px;
+    text-align: left;
+  }
+
+  .entry p:first-of-type::first-letter {
+    font-size: 2.4em;
+    font-weight: bold;
+    color: var(--rust);
+    float: left;
+    line-height: 1;
+    margin-right: 6px;
+    padding-left: clamp(8px, 3vw, 16px);
+  }
+
+  .entry p em {
+    color: var(--rust);
+  }
+
+  .sign-off {
+    padding-left: clamp(8px, 3vw, 16px);
+    margin-top: 20px;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 480px) {
+    .entry { padding: 20px 16px; background-image: repeating-linear-gradient(var(--paper) 0px, var(--paper) 27px, var(--line) 28px); }
+    .entry p { line-height: 28px; }
+    .entry::before { left: 20px; }
+    .entry h2, .entry .meta, .entry p, .sign-off { padding-left: 12px; }
+  }
+
+  @media (min-width: 900px) {
+    body { padding-top: 56px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page-title">
+    <h1>Russ Kowalski's Notebook</h1>
+    <p>Kept in the top drawer of the office desk, next to the route sheets.</p>
+  </header>
+
+  <section class="entry before">
+    <span class="entry-tag">Before</span>
+    <h2>The night after the Ferris Road bid</h2>
+    <p class="meta">Tuesday, 9:47 PM — kitchen table, coffee gone cold</p>
+    <p>Lost it. Lost the Ferris Road contract to a company with half our trucks and a fraction of our history, because their guy walked in with a folder that looked like it belonged to somebody. Ours looked like it belonged to nobody — mismatched fonts, a safety photo from 2016, a truck on the cover that we sold two years ago. I sat in that conference room and felt my face go hot, the kind of hot that starts behind your ears and crawls down your neck. Thirty-one years my father and I built this thing truck by truck, route by route, and it got beat by a *binder*.</p>
+    <p>I keep replaying it. The way the guy across the table glanced at our cover sheet, just a half-second too long, before he set it down without picking it back up. I know that look. It's the look you give something you've already decided isn't serious.</p>
+    <p>Drove past the yard on the way home. Sodium lights buzzing over the fence, one of the trucks half-wrapped in a decal that's been peeling since spring, curling up at the corner like it's trying to get away from us too. I sat in the truck in the driveway for ten minutes before I went inside. Didn't want Cheryl to see my face yet.</p>
+    <p>What gets me is I know we're better than what we look like. I know the work. I know the drivers, the routes, the compliance record — cleaner than half the guys who beat us. But nobody sees the inside of the operation. They see the outside. And the outside's a mess. A patched-together, hand-me-down, whatever-was-cheapest-that-year mess. And somewhere under the anger there's this other thing, quieter, worse — a fear that it's my fault. That I let it slide for years because I told myself the work would speak for itself. It doesn't. Not anymore.</p>
+    <p>Didn't sleep much. Kept seeing that folder. Kept seeing the peeling decal in the sodium light.</p>
+    <p class="sign-off">— R.</p>
+  </section>
+
+  <section class="entry during">
+    <span class="entry-tag">During — First Use</span>
+    <h2>First call with the brand person</h2>
+    <p class="meta">Thursday, 1:15 PM — office, door closed</p>
+    <p>Almost cancelled the call twice. Told Denise to push it, then told her never mind, keep it. I've had enough people in polished blazers tell me they "get" companies like ours and then hand back something that looks like it was built for a tech startup. Went in with my arms crossed, practically — voice flat, waiting for the pitch.</p>
+    <p>Didn't get a pitch. Got questions. About the routes. About what actually happens on a safety walk-through. About why the old training video makes the new hires laugh instead of listen. About the trucks — which ones are the newest, which depot gets the most public traffic, why the wraps never matched in the first place. Nobody's ever asked me *why* before. They usually just ask what I want on the truck.</p>
+    <p>Somewhere around the fifteen-minute mark I stopped bracing for the sales part. There wasn't one, not really — just this steady, specific interest in the actual machinery of the business, the stuff I usually have to explain twice to people who've never set foot on a yard. When she described what the safety video *should* feel like — something a driver would actually trust, not just sit through — my stomach did something. Not quite relief. More like the first exhale after holding your breath without noticing you were holding it.</p>
+    <p>Still guarded. Still telling myself not to get ahead of things — I've been burned by "we understand your industry" before, more than once. But I hung up and sat there a minute with my hand still on the phone, and for the first time in longer than I want to admit, I let myself think: *maybe this one actually looked at us.*</p>
+    <p class="sign-off">— R.</p>
+  </section>
+
+  <section class="entry after">
+    <span class="entry-tag">After</span>
+    <h2>Walked the new trucks out of the yard today</h2>
+    <p class="meta">Monday, 6:52 AM — yard, before the shift horn</p>
+    <p>Stood at the gate this morning with my coffee and watched the 6 AM crew roll out, and for the first time in I don't know how many years, I didn't look away from the trucks. I looked *at* them. Same fleet, same drivers, same routes we've run for a decade — but the wraps match now. Every one of them. Clean lines, our name spelled the same way on every panel, that deep blue we picked catching the morning light instead of some faded decal fighting to hang on. It looked like a company. It looked like *our* company, finally on the outside what it's always been on the inside.</p>
+    <p>Ran the new safety video for the whole crew last week. Watched Tommy — nineteen years old, three months in — actually lean forward during it instead of checking his phone under the table. Afterward he asked a real question about the confined-space protocol, first time anybody's asked me anything after training instead of just nodding to get out the door. That's the part that got me, if I'm honest. Not the truck wraps, not even the new website Cheryl keeps pulling up on her phone to show her sister. It's that the next generation of guys walking through our gate is going to learn this job from something that actually respects them enough to be clear.</p>
+    <p>Put the new capability sheet in front of the Ferris Road people again last month. Same company, same trucks mostly, same drivers — but this time nobody's eyes drifted to the folder and back down without picking it up. We won it. Not because we changed who we are. Because we finally stopped hiding it behind something that looked like nobody built it on purpose.</p>
+    <p>Told my son over dinner that someday, when this is his to run, it's going to look like what he's proud of, not what he inherited and apologized for. He didn't say much. Just nodded, the way I do. But I saw him glance out the window at the truck in the driveway — the new wrap catching the porch light — and hold on it a second longer than he needed to.</p>
+    <p>That's enough for tonight.</p>
+    <p class="sign-off">— R.</p>
+  </section>
+
+</div>
+</body>
+</html>

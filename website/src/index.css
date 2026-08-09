@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hivis: #F5A524;
+  --color-ember: #E86A2C;
+  --color-rust: #C4472B;
+  --color-oxide: #7A3B3B;
+  --color-steel: #3F6B7A;
+  --color-deepsteel: #2F4858;
+  --color-nightyard: #1B2B36;
+
+  --color-darkblue: #14212B;
+  --color-mediumgray: #5C6B75;
+  --color-lightgray: #EEF1F3;
+  --color-ink: #0B0F12;
+  --color-hairline: #E1E6E9;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-darkblue font-sans antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-steel);
+    outline-offset: 2px;
+  }
+}
+
+@utility brand-gradient {
+  background: linear-gradient(
+    135deg,
+    #F5A524 0%,
+    #E86A2C 18%,
+    #C4472B 36%,
+    #7A3B3B 52%,
+    #3F6B7A 70%,
+    #2F4858 86%,
+    #1B2B36 100%
+  );
+}
+
+@utility gradient-text {
+  background: linear-gradient(135deg, #F5A524 0%, #E86A2C 40%, #C4472B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
