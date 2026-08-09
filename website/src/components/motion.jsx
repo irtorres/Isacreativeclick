@@ -1,19 +1,79 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
+const EASE = 'cubic-bezier(0.4, 0, 0.2, 1)'
+
+/**
+ * Scroll-triggered fade + rise.
+ *
+ * Built to fail visible: if IntersectionObserver is missing, or the observer
+ * never fires, a scroll/resize backstop still reveals the content. Copy on a
+ * sales page must never be permanently stuck at opacity 0.
+ */
 export function Reveal({ children, delay = 0, className = '' }) {
+  const ref = useRef(null)
   const reduced = useReducedMotion()
+  const [shown, setShown] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const inView = () => {
+      const r = el.getBoundingClientRect()
+      return r.top < window.innerHeight && r.bottom > 0
+    }
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setShown(true)
+      return
+    }
+
+    let io
+    const cleanup = () => {
+      io?.disconnect()
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
+
+    function check() {
+      if (inView()) {
+        setShown(true)
+        cleanup()
+      }
+    }
+
+    io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true)
+          cleanup()
+        }
+      },
+      { rootMargin: '0px 0px -80px 0px' }
+    )
+    io.observe(el)
+
+    // Backstop for the case the observer never delivers.
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check, { passive: true })
+    check()
+
+    return cleanup
+  }, [])
 
   return (
-    <motion.div
+    <div
+      ref={ref}
       className={className}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.5, delay, ease: [0.4, 0, 0.2, 1] }}
+      style={{
+        opacity: shown ? 1 : 0,
+        transform: shown || reduced ? 'none' : 'translateY(12px)',
+        transition: `opacity 500ms ${EASE} ${delay}s, transform 500ms ${EASE} ${delay}s`,
+      }}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
