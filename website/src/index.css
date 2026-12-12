@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
+/*
+ * Navy on white. Every text pairing below clears WCAG AA on its background;
+ * body copy (slate on white) is ~8:1, so long reads stay easy on the eyes.
+ */
 @theme {
-  --color-hivis: #F5A524;
-  --color-ember: #E86A2C;
-  --color-rust: #C4472B;
-  --color-oxide: #7A3B3B;
-  --color-steel: #3F6B7A;
-  --color-deepsteel: #2F4858;
-  --color-nightyard: #1B2B36;
+  --color-navy: #0B2545;      /* primary dark: headings, dark bands */
+  --color-navy-deep: #071A33; /* footer, deepest surface */
+  --color-royal: #1D4E89;     /* buttons, links, accents (8.5:1 on white) */
+  --color-azure: #3A7BD5;     /* highlights on navy, hover states */
+  --color-sky: #A9C6EA;       /* soft accent on dark surfaces */
+  --color-mist: #F2F6FB;      /* alternate light section background */
 
-  --color-darkblue: #14212B;
-  --color-mediumgray: #5C6B75;
-  --color-lightgray: #EEF1F3;
-  --color-ink: #0B0F12;
-  --color-hairline: #E1E6E9;
+  --color-ink: #0B1B2E;       /* strongest text */
+  --color-slate: #3E4C5E;     /* body copy */
+  --color-muted: #5E6B7C;     /* captions, small print */
+  --color-hairline: #DCE4EE;  /* borders and dividers */
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "DM Serif Display", ui-serif, Georgia, serif;
 }
 
 @layer base {
@@ -25,30 +26,21 @@
   }
 
   body {
-    @apply bg-white text-darkblue font-sans antialiased;
+    @apply bg-white text-ink font-sans antialiased;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-steel);
+    outline: 2px solid var(--color-royal);
     outline-offset: 2px;
   }
 }
 
 @utility brand-gradient {
-  background: linear-gradient(
-    135deg,
-    #F5A524 0%,
-    #E86A2C 18%,
-    #C4472B 36%,
-    #7A3B3B 52%,
-    #3F6B7A 70%,
-    #2F4858 86%,
-    #1B2B36 100%
-  );
+  background: linear-gradient(135deg, #071A33 0%, #0B2545 40%, #13315C 70%, #1D4E89 100%);
 }
 
 @utility gradient-text {
-  background: linear-gradient(135deg, #F5A524 0%, #E86A2C 40%, #C4472B 100%);
+  background: linear-gradient(135deg, #1D4E89 0%, #3A7BD5 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

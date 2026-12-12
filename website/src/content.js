@@ -1,106 +1,172 @@
-export const problems = [
-  {
-    title: 'The Bid Folder',
-    body: 'You lost a contract to an operation half your size because their capability packet looked like it belonged to somebody. Yours looked like it belonged to nobody.',
-    cost: 'That folder cost you a three-year contract.',
-  },
-  {
-    title: 'The Complaint Wave',
-    body: 'The collection notice went out unclear. Residents put carts out on the wrong day. They called the city. The city called you — and made a note for renewal.',
-    cost: 'Forty calls in three days, and not one missed pickup.',
-  },
-  {
-    title: 'The Training Nobody Watches',
-    body: 'Your safety video is a decade old. New hires laugh through it. When an inspector asks what your current protocol is, you are not certain the video says the same thing your foreman does.',
-    cost: 'The gap between the video and the yard is your liability.',
-  },
-  {
-    title: 'The Patchwork Fleet',
-    body: 'Every truck was wrapped by whoever was available that year. From the street, you do not look like a fleet. You look like four companies sharing a yard.',
-    cost: 'One peeling decal undoes thirty years of route work.',
-  },
+// Facts about Isabel come from her LinkedIn profile. Do not add clients,
+// metrics or testimonials here until they are real and cleared for use.
+
+export const linkedinUrl = 'https://www.linkedin.com/in/isabel-rodas/'
+export const email = 'hello@isacreativeclick.com'
+
+export const stats = [
+  { value: '10+', label: 'Years designing brands, web and campaigns' },
+  { value: 'EN / ES', label: 'Fully bilingual creative' },
+  { value: '1,000+', label: 'Employees at the company where I lead brand' },
 ]
 
 export const services = [
   {
-    name: 'Safety Video Direction & Production',
+    name: 'Brand Identity & Guidelines',
     outcome:
-      'Training your crew actually watches, current with your written protocol, defensible in an audit, captioned by default.',
-    deliverable: 'Deliverable: full production, chaptered by protocol, .vtt captions included.',
+      'Logos, type, color and voice built as one system, then written down so every designer, printer and partner gets it right without asking.',
+    deliverable: 'Identity system, brand guideline document, source files.',
   },
   {
-    name: 'Municipal Resident Communications',
+    name: 'Campaigns & Marketing',
     outcome:
-      'Collection notices, cart guides, holiday schedules and program rollouts built to survive the city approval chain and be understood at the mailbox — measured in complaint calls that do not happen.',
-    deliverable: 'Deliverable: print-ready files plus reusable templates your staff can update in-house.',
+      'Concepts that carry across social, email, print, events and out-of-home, with one idea holding the whole thing together.',
+    deliverable: 'Campaign concept, asset suite, rollout calendar.',
   },
   {
-    name: 'Vehicle Wrap Programs',
+    name: 'Video & Motion',
     outcome:
-      'A fleet-wide wrap standard with a spec sheet any shop can execute, so truck #41 matches truck #12 three years from now.',
-    deliverable: 'Deliverable: 12-page wrap spec sheet, print-ready.',
+      'Brand films, explainers, training and social cuts. Directed from script to final edit, captioned by default.',
+    deliverable: 'Script, shot list, direction, final edits in every format you need.',
   },
   {
-    name: 'Brand Guidelines & Identity Systems',
+    name: 'Website Design & UX',
     outcome:
-      'One reference document so the next person who touches your logo, your truck or your letterhead does not have to guess.',
-    deliverable: 'Deliverable: written brand guideline document, source files included.',
+      'Sites that look like the business and are easy to use, from structure and flows to developer-ready design.',
+    deliverable: 'Site map, UX flows, visual design, developer handoff.',
   },
   {
-    name: 'Website Direction & UX',
+    name: 'Print, Signage & Environmental Graphics',
     outcome:
-      'A site that reflects the size of the operation, gives residents self-service answers, and gives prospects a reason to keep reading.',
-    deliverable: 'Deliverable: site direction, UX flows, and developer-ready specs.',
+      'Brochures, mailers, wall graphics and wayfinding that make physical spaces look like the brand.',
+    deliverable: 'Print-ready files and a placement plan.',
   },
   {
-    name: 'Environmental & Wall Graphics',
+    name: 'Vehicle & Fleet Graphics',
     outcome:
-      'Facility, depot and office graphics that reinforce safety messaging and make the building look like the company.',
-    deliverable: 'Deliverable: installation-ready panel files and a placement plan.',
+      'Wrap standards and spec sheets any shop can execute, so vehicle #40 matches vehicle #1 years later.',
+    deliverable: 'Wrap design and a shop-ready spec sheet.',
   },
   {
-    name: 'Creative Direction & Marketing Management',
+    name: 'Bilingual Communications',
     outcome:
-      'Ongoing ownership of the whole system — campaigns, vendors, print buying, and the calendar — so it stays coherent after launch.',
-    deliverable: 'Deliverable: managed calendar, vendor oversight, quarterly review.',
+      'English and Spanish material written and designed together, not translated as an afterthought.',
+    deliverable: 'Paired EN/ES layouts and plain-language copy.',
   },
+  {
+    name: 'Fractional Creative Direction',
+    outcome:
+      'Ongoing ownership of the creative: vendors, print buying, calendar and quality, without a full-time hire.',
+    deliverable: 'Managed calendar, vendor oversight, quarterly review.',
+  },
+]
+
+export const sectors = [
+  {
+    name: 'Environmental & Industrial Services',
+    body: 'In-house brand leadership in waste and recycling: fleets, facilities, safety training and community communications.',
+  },
+  {
+    name: 'Retail & Consumer',
+    body: 'Four-plus years in national telecom retail, promoting events, training teams on in-store marketing and hitting district sales goals.',
+  },
+  {
+    name: 'Small Business & Startups',
+    body: 'Freelance logos, websites, branding and animation for owners building a brand from scratch.',
+  },
+  {
+    name: 'Public Sector & Community',
+    body: 'Clear, bilingual communications written for residents and built to pass an approval chain.',
+  },
+]
+
+export const process = [
+  {
+    step: 'Discover',
+    body: 'Learn how the business actually runs: the people, the audience and what already exists.',
+  },
+  {
+    step: 'Define',
+    body: 'Agree on the one idea, the audience and the measure of success before anything is designed.',
+  },
+  {
+    step: 'Design',
+    body: 'Concepts, then refinement, with you in the room at each decision.',
+  },
+  {
+    step: 'Deliver',
+    body: 'Final files you own, standards your team can follow, and support through launch.',
+  },
+]
+
+export const experience = [
+  {
+    role: 'Marketing & Brand Manager',
+    org: 'Coastal Waste & Recycling',
+    dates: '2024 – Present',
+  },
+  {
+    role: 'Marketing Coordinator',
+    org: 'Coastal Waste & Recycling',
+    dates: '2023 – 2024',
+  },
+  {
+    role: 'Marketing Assistant',
+    org: 'S&S Waste',
+    dates: '2022 – 2023',
+  },
+  {
+    role: 'Assistant Manager · Retail Sales Associate',
+    org: 'T-Mobile',
+    dates: '2016 – 2022',
+  },
+  {
+    role: 'Graphic Designer',
+    org: 'Freelance',
+    dates: '2015 – 2018',
+  },
+]
+
+export const education = [
+  { degree: 'Executive MBA (in progress)', school: 'Florida Atlantic University, College of Business' },
+  { degree: 'Bachelor’s Degree, Graphic Design', school: 'Universidad del Azuay' },
 ]
 
 export const engagements = [
   {
     tier: 'Single Project',
-    for: 'One specific deliverable — a safety video, a wrap program, a mailer redesign.',
+    for: 'One clear deliverable: a logo, a campaign, a video, a website.',
     includes: [
-      'Discovery and site walk',
-      'Concept and production',
+      'Discovery call and brief',
+      'Concepts and refinement',
       'Final files, yours to keep',
-      'One round of handoff support',
+      'Launch support',
     ],
-    timeline: '4–8 weeks',
+    timeline: '2–8 weeks',
     cta: 'Scope a Project',
     featured: false,
   },
   {
     tier: 'Brand Program',
-    for: 'Operations that need the whole system aligned at once.',
+    for: 'Businesses that need the whole system aligned at once.',
     includes: [
       'Everything in Single Project',
-      'Written brand guideline document',
-      'Fleet wrap spec any shop can execute',
-      'Templated resident communications',
+      'Identity and written guidelines',
+      'Templates your team can reuse',
+      'Rollout across web, print and more',
     ],
-    timeline: '3–6 months, phased',
+    timeline: '2–6 months, phased',
     cta: 'Book a Consultation',
     featured: true,
   },
   {
     tier: 'Fractional Creative Director',
-    for: 'Ongoing creative ownership without a full-time hire.',
+    for: 'Ongoing creative leadership without a full-time hire.',
     includes: [
       'Everything in Brand Program',
       'Campaign and vendor management',
       'Print buying oversight',
-      'Municipal calendar management',
+      'Monthly creative calendar',
     ],
     timeline: 'Ongoing, quarterly review',
     cta: 'Talk About Ongoing Work',
@@ -108,40 +174,25 @@ export const engagements = [
   },
 ]
 
-export const collaborators = [
-  'Print houses',
-  'Sign shops',
-  'Wrap installers',
-  'Video crews',
-  'Web developers',
-  'Mail houses',
-  'Photographers',
-]
-
-export const municipalCapabilities = [
-  'Familiar with council calendars, approval chains, and print deadlines',
-  'Public-records-aware: materials produced as public documents',
-  'Bilingual and plain-language layout standards',
-  'ADA / WCAG-conscious design on digital deliverables',
-  'Comfortable inside RFP and bid processes',
-  'Fully insured; W-9, COI, and references on request',
-]
-
 export const faqs = [
   {
+    q: 'What kinds of projects do you take on?',
+    a: 'Anything where the brand has to show up well: identities, campaigns, video, websites, print, signage and vehicle graphics. Some clients need one piece; others need the whole system.',
+  },
+  {
+    q: 'Do you only work with waste and environmental companies?',
+    a: 'No. That is where I lead brand in-house today, so I know operations-heavy businesses well, but my background spans retail, small business and freelance design across industries.',
+  },
+  {
     q: 'How do you price work?',
-    a: 'Scoped per project after a discovery call. Hourly and retainer are both available, and I am comfortable working within municipal procurement and bid requirements.',
+    a: 'Scoped per project after a free discovery call. Project, hourly and retainer arrangements are all available.',
   },
   {
-    q: 'Do you work inside our procurement process?',
-    a: 'Yes. I can supply the documentation a bid requires and work to the council calendar rather than around it.',
+    q: 'Can you work in Spanish?',
+    a: 'Yes. Spanish is my native language and I am fluent in English, so bilingual work is designed together from the start.',
   },
   {
-    q: 'Can you work with our existing print vendor or sign shop?',
-    a: 'Yes. I create the standard and the files; they execute against a spec that removes the guesswork. If you would rather I manage them, I will do that too.',
-  },
-  {
-    q: 'What do you need from us to start?',
-    a: 'An hour on the phone, a walk through the yard when you can arrange it, and whatever brand material already exists — even if it is inconsistent. Especially if it is inconsistent.',
+    q: 'What do you need from me to start?',
+    a: 'A conversation about what you are trying to achieve and whatever brand material already exists, even if it is inconsistent.',
   },
 ]

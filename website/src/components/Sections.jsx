@@ -1,208 +1,71 @@
 import { useState } from 'react'
 import { Reveal, Parallax } from './motion'
 import {
-  problems,
   services,
+  sectors,
+  process,
+  experience,
+  education,
   engagements,
-  collaborators,
-  municipalCapabilities,
   faqs,
+  linkedinUrl,
+  email,
 } from '../content'
 
-export function Problems() {
+const h2 = 'font-bold tracking-tight text-[clamp(1.875rem,4vw,2.5rem)] leading-[1.15] text-navy'
+const eyebrow = 'text-xs font-semibold tracking-[0.14em] text-royal uppercase'
+
+export function Services() {
   return (
-    <section className="bg-lightgray px-6 py-[60px] md:py-20 lg:py-[120px]">
+    <section id="services" className="bg-mist px-6 py-[72px] md:py-24 lg:py-[120px]">
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
-          <h2 className="max-w-3xl font-serif text-[clamp(1.75rem,4vw,2.25rem)] leading-[1.15] text-darkblue">
-            Still Wrapping Trucks One at a Time and Hoping the Mailer Made Sense?
-          </h2>
+          <p className={eyebrow}>Services</p>
+          <h2 className={`mt-3 max-w-3xl ${h2}`}>One Creative Lead for Every Piece of the Brand</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-[1.7] text-slate">
+            Hire me for a single project or the whole system. Either way, every piece is designed to
+            work with the others.
+          </p>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {problems.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.06}>
-              <div className="h-full border-t-2 border-steel pt-6">
-                <h3 className="text-xl font-bold text-darkblue">{p.title}</h3>
-                <p className="mt-4 text-base leading-[1.6] text-mediumgray">{p.body}</p>
-                <p className="mt-5 text-base italic text-rust">{p.cost}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function Solution() {
-  return (
-    <section id="approach" className="bg-white px-6 py-[60px] md:py-20 lg:py-[120px]">
-      <div className="mx-auto max-w-[1200px]">
-        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
-          <div>
-            <Reveal>
-              <h2 className="font-serif text-[clamp(1.75rem,4vw,2.25rem)] leading-[1.15] text-darkblue">
-                One System. Every Surface Your Company Touches.
-              </h2>
-            </Reveal>
-
-            <Reveal delay={0.06}>
-              <p className="mt-8 text-lg leading-[1.6] text-mediumgray">
-                The problem is not that any single piece is bad. It is that the truck, the video,
-                the site, the sign and the mailer were each solved separately, by different people,
-                in different years, with no shared reference. Nothing is wrong. Nothing matches.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.12}>
-              <p className="mt-6 text-lg leading-[1.6] text-mediumgray">
-                Every engagement starts inside the operation — the yard, the routes, the safety
-                walk-through, the city&apos;s approval calendar — before anything gets designed. The
-                work is built with the municipality and the people running the routes, because a
-                brand system that ignores how the work actually gets done is decoration.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.18}>
-              <p className="mt-6 text-lg leading-[1.6] text-mediumgray">
-                The result is an operation that presents the way it performs: drivers who understand
-                the protocol, residents who read the notice, a fleet that reads as one company, and
-                a capability packet nobody sets down.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.24}>
-              <div className="mt-10 border-l-4 border-steel bg-lightgray/60 p-8">
-                <span className="block h-1 w-12 bg-hivis" />
-                <p className="mt-4 text-lg leading-[1.5] font-medium text-darkblue">
-                  &ldquo;Unlike a general marketing agency, I already know what a confined-space
-                  protocol requires, how long your city&apos;s approval chain takes, and why a mailer
-                  has to be legible standing at a mailbox in the rain.&rdquo;
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {services.map((s, i) => (
+            <Reveal key={s.name} delay={(i % 4) * 0.05}>
+              <div className="flex h-full flex-col rounded-xl border border-hairline bg-white p-7 shadow-[0_2px_8px_rgba(11,37,69,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(11,37,69,0.10)]">
+                <span className="font-bold tracking-tight text-2xl text-royal">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-4 text-lg font-bold leading-snug text-navy">{s.name}</h3>
+                <p className="mt-3 flex-1 text-[15px] leading-[1.7] text-slate">{s.outcome}</p>
+                <p className="mt-5 border-t border-hairline pt-4 text-sm font-medium text-muted">
+                  {s.deliverable}
                 </p>
               </div>
             </Reveal>
-          </div>
-
-          <Parallax distance={40}>
-            <SystemDiagram />
-          </Parallax>
+          ))}
         </div>
       </div>
     </section>
   )
 }
 
-function SystemDiagram() {
-  const nodes = ['Video', 'Brand', 'Web', 'Fleet', 'Print', 'Signage']
-
+export function Sectors() {
   return (
-    <div className="relative aspect-square w-full max-w-[520px] mx-auto">
-      <div className="brand-gradient absolute inset-[28%] rounded-full opacity-90 shadow-[0_0_60px_rgba(245,165,36,0.25)]" />
-      <div className="absolute inset-[28%] flex items-center justify-center rounded-full">
-        <span className="text-center font-serif text-lg leading-tight text-white">
-          One
-          <br />
-          System
-        </span>
-      </div>
-
-      {nodes.map((n, i) => {
-        const angle = (i / nodes.length) * Math.PI * 2 - Math.PI / 2
-        const left = 50 + Math.cos(angle) * 40
-        const top = 50 + Math.sin(angle) * 40
-        return (
-          <div
-            key={n}
-            style={{ left: `${left}%`, top: `${top}%` }}
-            className="absolute flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-white text-sm font-semibold text-deepsteel shadow-[0_2px_8px_rgba(20,33,43,0.08)]"
-          >
-            {n}
-          </div>
-        )
-      })}
-
-      <svg aria-hidden className="absolute inset-0 h-full w-full" viewBox="0 0 100 100">
-        {nodes.map((n, i) => {
-          const angle = (i / nodes.length) * Math.PI * 2 - Math.PI / 2
-          return (
-            <line
-              key={n}
-              x1="50"
-              y1="50"
-              x2={50 + Math.cos(angle) * 40}
-              y2={50 + Math.sin(angle) * 40}
-              stroke="#3F6B7A"
-              strokeWidth="0.4"
-              strokeDasharray="2 2"
-              opacity="0.5"
-            />
-          )
-        })}
-      </svg>
-    </div>
-  )
-}
-
-export function Services() {
-  const [featured, rest] = [services.slice(0, 3), services.slice(3)]
-
-  return (
-    <section id="services" className="bg-lightgray px-6 py-[60px] md:py-20 lg:py-[120px]">
-      <div className="mx-auto max-w-[1200px]">
+    <section className="bg-white px-6 py-[72px] md:py-24 lg:py-[120px]">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-start gap-14 lg:grid-cols-[2fr_3fr]">
         <Reveal>
-          <h2 className="font-serif text-[clamp(1.75rem,4vw,2.25rem)] leading-[1.15] text-darkblue">
-            What I Build
-          </h2>
+          <p className={eyebrow}>Range</p>
+          <h2 className={`mt-3 ${h2}`}>Projects Across Industries</h2>
+          <p className="mt-5 text-lg leading-[1.7] text-slate">
+            My work has run from storefronts to truck fleets. The thinking travels: understand how
+            the business really works, then make the brand say so clearly.
+          </p>
         </Reveal>
 
-        <div className="mt-16 space-y-16 lg:space-y-24">
-          {featured.map((s, i) => (
-            <Reveal key={s.name}>
-              <div
-                className={`grid grid-cols-1 items-center gap-10 md:grid-cols-2 ${
-                  i % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''
-                }`}
-              >
-                <div>
-                  <span className="text-xs font-semibold tracking-wider text-steel uppercase">
-                    0{i + 1}
-                  </span>
-                  <h3 className="mt-3 text-2xl font-bold leading-[1.25] text-darkblue lg:text-[28px]">
-                    {s.name}
-                  </h3>
-                  <p className="mt-5 text-lg leading-[1.6] text-mediumgray">{s.outcome}</p>
-                  <p className="mt-5 border-l-2 border-hivis pl-4 text-sm font-medium text-deepsteel">
-                    {s.deliverable}
-                  </p>
-                </div>
-                <Parallax distance={30}>
-                  <div className="aspect-[4/3] overflow-hidden rounded-xl border border-hairline bg-white shadow-[0_2px_8px_rgba(20,33,43,0.08)]">
-                    <div
-                      className={`h-full w-full bg-gradient-to-br ${
-                        ['from-hivis to-ember', 'from-steel to-deepsteel', 'from-ember to-oxide'][i]
-                      } opacity-90`}
-                    >
-                      <div className="flex h-full w-full items-end bg-[radial-gradient(circle_at_70%_20%,rgba(255,255,255,0.25),transparent_55%)] p-5">
-                        <span className="text-xs font-medium text-white/90">
-                          Work photography placeholder
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </Parallax>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-20 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {rest.map((s, i) => (
-            <Reveal key={s.name} delay={i * 0.06}>
-              <div className="h-full rounded-xl border border-hairline bg-white p-8 shadow-[0_2px_8px_rgba(20,33,43,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(20,33,43,0.12)]">
-                <h3 className="text-xl font-bold text-darkblue">{s.name}</h3>
-                <p className="mt-4 text-base leading-[1.6] text-mediumgray">{s.outcome}</p>
-                <p className="mt-4 text-sm font-medium text-steel">{s.deliverable}</p>
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2">
+          {sectors.map((s, i) => (
+            <Reveal key={s.name} delay={i * 0.05}>
+              <div className="border-t-2 border-navy pt-5">
+                <h3 className="text-lg font-bold text-navy">{s.name}</h3>
+                <p className="mt-3 text-[15px] leading-[1.7] text-slate">{s.body}</p>
               </div>
             </Reveal>
           ))}
@@ -213,46 +76,152 @@ export function Services() {
 }
 
 export function Work() {
-  return (
-    <section id="work" className="relative overflow-hidden bg-nightyard px-6 py-[60px] md:py-20 lg:py-[120px]">
-      <div className="brand-gradient pointer-events-none absolute inset-0 opacity-[0.10]" aria-hidden />
-      <div className="relative mx-auto max-w-[1200px]">
-        <Reveal>
-          <h2 className="font-serif text-[clamp(1.75rem,4vw,2.25rem)] leading-[1.15] text-white">
-            See the Work
-          </h2>
-        </Reveal>
+  const tiles = [
+    { label: 'Brand identity', tint: 'from-navy to-royal' },
+    { label: 'Campaign', tint: 'from-royal to-azure' },
+    { label: 'Video', tint: 'from-navy-deep to-navy' },
+    { label: 'Website', tint: 'from-azure to-sky' },
+    { label: 'Print & signage', tint: 'from-navy to-azure' },
+    { label: 'Vehicle graphics', tint: 'from-royal to-navy-deep' },
+  ]
 
-        <Reveal delay={0.06}>
-          <p className="mt-5 max-w-2xl text-lg leading-[1.6] text-lightgray/75">
-            A capability reel cutting between a wrapped truck rolling out, a frame from a safety
-            video, a brand guideline spread, a resident mailer, and a site on a phone.
+  return (
+    <section id="work" className="bg-mist px-6 py-[72px] md:py-24 lg:py-[120px]">
+      <div className="mx-auto max-w-[1200px]">
+        <Reveal>
+          <p className={eyebrow}>Selected Work</p>
+          <h2 className={`mt-3 ${h2}`}>Work</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-[1.7] text-slate">
+            A portfolio across identity, campaigns, video, web, print and fleet. Project images go
+            here.
           </p>
         </Reveal>
 
-        <Reveal delay={0.12}>
-          <div className="mx-auto mt-12 aspect-video max-w-[900px] overflow-hidden rounded-xl border border-white/10 bg-black/40">
-            <div className="flex h-full w-full flex-col items-center justify-center gap-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-hivis">
-                <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-nightyard" aria-hidden>
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </div>
-              <p className="text-sm text-lightgray/60">Capability reel — video placeholder</p>
-            </div>
-          </div>
-        </Reveal>
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {tiles.map((t, i) => (
+            <Reveal key={t.label} delay={(i % 3) * 0.05}>
+              <Parallax distance={12}>
+                <figure className="overflow-hidden rounded-xl border border-hairline bg-white shadow-[0_2px_8px_rgba(11,37,69,0.05)]">
+                  <div className={`aspect-[4/3] bg-gradient-to-br ${t.tint}`}>
+                    <div className="flex h-full w-full items-end bg-[radial-gradient(circle_at_70%_20%,rgba(255,255,255,0.22),transparent_55%)] p-4">
+                      <span className="text-xs font-medium text-white/85">Project image placeholder</span>
+                    </div>
+                  </div>
+                  <figcaption className="px-5 py-4 text-sm font-semibold text-navy">{t.label}</figcaption>
+                </figure>
+              </Parallax>
+            </Reveal>
+          ))}
+        </div>
 
-        <Reveal delay={0.18}>
-          <div className="mt-14 rounded-xl border border-dashed border-steel/50 p-8 text-center">
-            <p className="text-sm font-semibold tracking-wider text-hivis uppercase">
+        <Reveal delay={0.1}>
+          <div className="mt-12 rounded-xl border border-dashed border-royal/40 bg-white p-8 text-center">
+            <p className="text-sm font-semibold tracking-wider text-royal uppercase">
               Case studies &amp; testimonials
             </p>
-            <p className="mx-auto mt-3 max-w-2xl text-base leading-[1.6] text-lightgray/70">
-              Reserved for real client results, quotes, and municipality seals once written
-              permission is cleared. Nothing here is placeholder-invented on purpose — this audience
-              can tell.
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-[1.7] text-slate">
+              Reserved for real client results and quotes once permission is cleared. Nothing here
+              is invented.
             </p>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+export function Process() {
+  return (
+    <section id="process" className="bg-white px-6 py-[72px] md:py-24 lg:py-[120px]">
+      <div className="mx-auto max-w-[1200px]">
+        <Reveal>
+          <p className={eyebrow}>Process</p>
+          <h2 className={`mt-3 ${h2}`}>How a Project Runs</h2>
+        </Reveal>
+
+        <ol className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {process.map((p, i) => (
+            <Reveal key={p.step} delay={i * 0.06}>
+              <li className="h-full">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-navy text-sm font-semibold text-white">
+                    {i + 1}
+                  </span>
+                  <span className="h-px flex-1 bg-hairline" aria-hidden />
+                </div>
+                <h3 className="mt-5 text-xl font-bold text-navy">{p.step}</h3>
+                <p className="mt-3 text-[15px] leading-[1.7] text-slate">{p.body}</p>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+export function About() {
+  return (
+    <section id="about" className="bg-mist px-6 py-[72px] md:py-24 lg:py-[120px]">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-14 lg:grid-cols-2">
+        <Reveal>
+          <p className={eyebrow}>About</p>
+          <h2 className={`mt-3 ${h2}`}>Designer First. Brand Manager by Practice.</h2>
+          <div className="mt-6 space-y-5 text-lg leading-[1.7] text-slate">
+            <p>
+              I studied graphic design at Universidad del Azuay and spent my early career freelancing:
+              logos, websites, branding and animation, managing each project from first sketch to
+              final file. I also ran a YouTube channel teaching design strategy to about a thousand
+              subscribers.
+            </p>
+            <p>
+              Retail taught me the customer side. Six years at T-Mobile, from sales associate to
+              assistant manager, meant promoting events, training teams on in-store marketing and
+              being measured on results.
+            </p>
+            <p>
+              Today I lead marketing and brand in-house for an environmental services company,
+              and I&apos;m completing an Executive MBA at Florida Atlantic University. I bring that
+              mix of craft, business sense and bilingual communication to every project.
+            </p>
+          </div>
+          <a
+            href={linkedinUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-8 inline-flex items-center gap-2 font-semibold text-royal hover:text-navy"
+          >
+            View my LinkedIn profile <span aria-hidden>→</span>
+          </a>
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <div className="rounded-xl border border-hairline bg-white p-8 shadow-[0_2px_8px_rgba(11,37,69,0.05)]">
+            <h3 className="text-sm font-semibold tracking-wider text-muted uppercase">Experience</h3>
+            <ul className="mt-5 divide-y divide-hairline">
+              {experience.map((e) => (
+                <li key={e.role + e.dates} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between">
+                  <div>
+                    <p className="font-semibold text-navy">{e.role}</p>
+                    <p className="text-sm text-slate">{e.org}</p>
+                  </div>
+                  <p className="shrink-0 text-sm text-muted">{e.dates}</p>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-8 text-sm font-semibold tracking-wider text-muted uppercase">Education</h3>
+            <ul className="mt-4 space-y-3">
+              {education.map((e) => (
+                <li key={e.degree}>
+                  <p className="font-semibold text-navy">{e.degree}</p>
+                  <p className="text-sm text-slate">{e.school}</p>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-8 text-sm font-semibold tracking-wider text-muted uppercase">Languages</h3>
+            <p className="mt-3 text-slate">Spanish (native) · English (fluent)</p>
           </div>
         </Reveal>
       </div>
@@ -262,77 +231,66 @@ export function Work() {
 
 export function Engagements() {
   return (
-    <section className="bg-white px-6 py-[60px] md:py-20 lg:py-[120px]">
-      <div className="mx-auto max-w-[1400px]">
+    <section className="bg-white px-6 py-[72px] md:py-24 lg:py-[120px]">
+      <div className="mx-auto max-w-[1200px]">
         <Reveal>
-          <h2 className="text-center font-serif text-[clamp(1.75rem,4vw,2.25rem)] leading-[1.15] text-darkblue">
-            How Working Together Looks
-          </h2>
-        </Reveal>
-        <Reveal delay={0.06}>
-          <p className="mx-auto mt-5 max-w-2xl text-center text-lg text-mediumgray">
-            Scope varies too widely to publish a rate card. What follows is the shape of the
-            relationship — pricing comes after a discovery call.
+          <p className={`text-center ${eyebrow}`}>Working Together</p>
+          <h2 className={`mt-3 text-center ${h2}`}>Pick the Shape That Fits</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-[1.7] text-slate">
+            Every project is scoped after a free discovery call. Here is how engagements usually
+            look.
           </p>
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-3">
           {engagements.map((e, i) => (
             <Reveal key={e.tier} delay={i * 0.06}>
               <div
-                className={`flex h-full min-h-[500px] flex-col rounded-xl p-8 transition-all duration-300 hover:-translate-y-1 ${
+                className={`flex h-full flex-col rounded-xl p-8 transition-all duration-300 hover:-translate-y-1 ${
                   e.featured
-                    ? 'border-2 border-hivis bg-nightyard shadow-[0_8px_24px_rgba(20,33,43,0.18)] lg:-translate-y-2'
-                    : 'border border-hairline bg-white shadow-[0_2px_8px_rgba(20,33,43,0.08)]'
+                    ? 'bg-navy text-white shadow-[0_16px_40px_rgba(11,37,69,0.25)]'
+                    : 'border border-hairline bg-white shadow-[0_2px_8px_rgba(11,37,69,0.05)]'
                 }`}
               >
                 {e.featured && (
-                  <span className="mb-4 inline-block self-start rounded-full bg-hivis px-3 py-1 text-xs font-semibold text-nightyard">
+                  <span className="mb-4 inline-block self-start rounded-full bg-sky px-3 py-1 text-xs font-semibold text-navy">
                     Most Common
                   </span>
                 )}
-                <h3
-                  className={`text-2xl font-bold ${e.featured ? 'text-white' : 'text-darkblue'}`}
-                >
+                <h3 className={`text-2xl font-bold ${e.featured ? 'text-white' : 'text-navy'}`}>
                   {e.tier}
                 </h3>
-                <p
-                  className={`mt-4 text-base leading-[1.6] ${
-                    e.featured ? 'text-lightgray/75' : 'text-mediumgray'
-                  }`}
-                >
+                <p className={`mt-3 text-base leading-[1.7] ${e.featured ? 'text-white/85' : 'text-slate'}`}>
                   {e.for}
                 </p>
 
-                <ul className="mt-8 flex-1 space-y-3">
+                <ul className="mt-7 flex-1 space-y-3">
                   {e.includes.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-hivis" />
-                      <span
-                        className={`text-base ${
-                          e.featured ? 'text-lightgray/85' : 'text-mediumgray'
-                        }`}
+                      <svg
+                        viewBox="0 0 24 24"
+                        className={`mt-1 h-4 w-4 shrink-0 fill-none stroke-2 ${e.featured ? 'stroke-sky' : 'stroke-royal'}`}
+                        aria-hidden
                       >
+                        <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      <span className={`text-base ${e.featured ? 'text-white/90' : 'text-slate'}`}>
                         {item}
                       </span>
                     </li>
                   ))}
                 </ul>
 
-                <p
-                  className={`mt-8 text-sm font-semibold ${
-                    e.featured ? 'text-hivis' : 'text-steel'
-                  }`}
-                >
+                <p className={`mt-7 text-sm font-semibold ${e.featured ? 'text-sky' : 'text-royal'}`}>
                   Typical timeline: {e.timeline}
                 </p>
 
                 <a
                   href="#contact"
-                  className={`mt-6 rounded-lg px-6 py-4 text-center text-base font-semibold transition-all duration-200 ${
+                  className={`mt-5 rounded-lg px-6 py-4 text-center text-base font-semibold transition-colors duration-200 ${
                     e.featured
-                      ? 'bg-hivis text-nightyard hover:shadow-[0_6px_16px_rgba(245,165,36,0.4)]'
-                      : 'border-2 border-steel text-steel hover:bg-steel/10'
+                      ? 'bg-white text-navy hover:bg-mist'
+                      : 'border-2 border-navy text-navy hover:bg-mist'
                   }`}
                 >
                   {e.cta}
@@ -341,76 +299,19 @@ export function Engagements() {
             </Reveal>
           ))}
         </div>
-
-        <div className="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-mediumgray">
-          {[
-            'Free initial consultation',
-            'Work within your procurement process',
-            'You own all final files',
-            'References available',
-          ].map((t) => (
-            <span key={t} className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-hivis" />
-              {t}
-            </span>
-          ))}
-        </div>
       </div>
     </section>
   )
 }
 
-export function Municipal() {
+export function FAQ() {
   return (
-    <section id="about" className="bg-lightgray px-6 py-[60px] md:py-20 lg:py-[100px]">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-16 lg:grid-cols-2">
+    <section className="bg-mist px-6 py-[72px] md:py-24">
+      <div className="mx-auto max-w-[860px]">
         <Reveal>
-          <div>
-            <h2 className="font-serif text-[clamp(1.5rem,3.5vw,2rem)] leading-[1.15] text-darkblue">
-              I Work With the Vendors You Already Have
-            </h2>
-            <p className="mt-6 text-lg leading-[1.6] text-mediumgray">
-              You do not have to replace your print vendor or your wrap installer. I create the
-              standard and the files; they execute against a spec that removes the guesswork. If
-              you would rather I manage them, I will do that too.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {collaborators.map((c) => (
-                <span
-                  key={c}
-                  className="rounded-lg border border-hairline bg-white px-4 py-3 text-sm font-medium text-deepsteel"
-                >
-                  {c}
-                </span>
-              ))}
-            </div>
-          </div>
+          <h2 className={`text-center ${h2}`}>Straight Answers</h2>
         </Reveal>
-
-        <Reveal delay={0.08}>
-          <div>
-            <h2 className="font-serif text-[clamp(1.5rem,3.5vw,2rem)] leading-[1.15] text-darkblue">
-              Built to Survive Municipal Review
-            </h2>
-            <ul className="mt-6 space-y-4">
-              {municipalCapabilities.map((c) => (
-                <li key={c} className="flex gap-3">
-                  <svg viewBox="0 0 24 24" className="mt-1 h-5 w-5 shrink-0 fill-none stroke-steel stroke-2" aria-hidden>
-                    <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <span className="text-base leading-[1.6] text-mediumgray">{c}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-      </div>
-
-      <div className="mx-auto mt-20 max-w-[900px]">
-        <Reveal>
-          <h3 className="text-center text-2xl font-bold text-darkblue">Straight Answers</h3>
-        </Reveal>
-        <div className="mt-8 divide-y divide-hairline border-y border-hairline">
+        <div className="mt-10 divide-y divide-hairline border-y border-hairline">
           {faqs.map((f, i) => (
             <Faq key={f.q} {...f} delay={i * 0.05} />
           ))}
@@ -431,9 +332,9 @@ function Faq({ q, a, delay }) {
           aria-expanded={open}
           className="flex w-full items-center justify-between gap-4 py-6 text-left"
         >
-          <span className="text-lg font-semibold text-darkblue">{q}</span>
+          <span className="text-lg font-semibold text-navy">{q}</span>
           <span
-            className={`shrink-0 text-2xl leading-none text-steel transition-transform duration-300 ${
+            className={`shrink-0 text-2xl leading-none text-royal transition-transform duration-300 ${
               open ? 'rotate-45' : ''
             }`}
             aria-hidden
@@ -441,7 +342,7 @@ function Faq({ q, a, delay }) {
             +
           </span>
         </button>
-        {open && <p className="pb-6 text-base leading-[1.6] text-mediumgray">{a}</p>}
+        {open && <p className="pb-6 text-base leading-[1.7] text-slate">{a}</p>}
       </div>
     </Reveal>
   )
@@ -449,44 +350,41 @@ function Faq({ q, a, delay }) {
 
 export function FinalCTA() {
   return (
-    <section id="contact" className="brand-gradient px-6 py-[90px] lg:py-[150px]">
+    <section id="contact" className="brand-gradient px-6 py-[90px] lg:py-[130px]">
       <div className="mx-auto max-w-[800px] text-center">
         <Reveal>
-          <h2 className="font-serif text-[clamp(2rem,5vw,3rem)] leading-[1.1] text-white">
-            Ready to Look Like the Operation You Actually Run?
+          <h2 className="font-bold tracking-tight text-[clamp(2rem,5vw,3rem)] leading-[1.1] text-white">
+            Have a Project in Mind?
           </h2>
         </Reveal>
         <Reveal delay={0.06}>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-[1.6] text-white/90">
-            Book a free 30-minute call. Tell me what&apos;s broken — the mailer, the video, the
-            fleet, the site. I&apos;ll tell you what I&apos;d do about it, and whether I&apos;m the
-            right person for it.
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-[1.7] text-white/85">
+            Book a free 30-minute call. Tell me what you&apos;re building, whether it&apos;s a logo, a
+            launch, a video or a whole brand, and I&apos;ll tell you how I&apos;d approach it.
           </p>
         </Reveal>
         <Reveal delay={0.12}>
           <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
             <a
-              href="mailto:hello@isacreativeclick.com"
-              className="rounded-lg bg-white px-8 py-4 text-base font-semibold text-nightyard transition-all duration-[220ms] hover:-translate-y-px hover:shadow-[0_6px_16px_rgba(0,0,0,0.3)] active:scale-[0.98]"
+              href={`mailto:${email}`}
+              className="rounded-lg bg-white px-8 py-4 text-base font-semibold text-navy transition-all duration-[220ms] hover:-translate-y-px hover:bg-mist active:scale-[0.98]"
             >
-              Book a Consultation
+              Book a Free Call
             </a>
             <a
-              href="mailto:hello@isacreativeclick.com"
-              className="rounded-lg border-2 border-white/80 px-8 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-white/15"
+              href={linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-lg border-2 border-white/80 px-8 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-white/10"
             >
-              Request the Capability Packet
+              Connect on LinkedIn
             </a>
           </div>
         </Reveal>
         <Reveal delay={0.18}>
-          <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/80">
-            {['Free consultation', 'No pitch deck', 'Straight answer on fit', 'References available'].map(
-              (t) => (
-                <span key={t}>{t}</span>
-              )
-            )}
-          </div>
+          <p className="mt-8 text-sm text-white/75">
+            Free consultation · English or Spanish · You own all final files
+          </p>
         </Reveal>
       </div>
     </section>
@@ -494,71 +392,60 @@ export function FinalCTA() {
 }
 
 export function Footer() {
-  const cols = [
-    {
-      title: 'Services',
-      items: [
-        'Safety Video Production',
-        'Municipal Communications',
-        'Brand Guidelines',
-        'Vehicle Wraps',
-        'Website & UX',
-        'Environmental Graphics',
-      ],
-    },
-    {
-      title: 'Work & Resources',
-      items: ['Case Studies', 'Work Reel', 'Capability Packet', 'Approach', 'Articles'],
-    },
-    {
-      title: 'Contact',
-      items: [
-        'Book a Consultation',
-        'hello@isacreativeclick.com',
-        'Service area: Regional',
-        'Currently booking Q4',
-      ],
-    },
+  const nav = [
+    { label: 'Services', href: '#services' },
+    { label: 'Work', href: '#work' },
+    { label: 'Process', href: '#process' },
+    { label: 'About', href: '#about' },
+    { label: 'Contact', href: '#contact' },
   ]
 
   return (
-    <footer className="bg-nightyard px-6 pt-20 pb-10">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="bg-navy-deep px-6 pt-16 pb-10">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 md:grid-cols-3">
         <div>
-          <span className="font-serif text-2xl text-white">
-            Isa<span className="text-hivis">Creative</span>Click
+          <span className="font-bold tracking-tight text-2xl text-white">
+            Isa<span className="text-sky">Creative</span>Click
           </span>
-          <p className="mt-4 text-sm leading-[1.7] text-lightgray/70">
-            Creative direction for the waste and environmental services industry.
+          <p className="mt-4 text-sm leading-[1.7] text-white/75">
+            Creative direction, brand and marketing for projects of every kind.
           </p>
-          <p className="mt-4 text-sm font-medium text-lightgray">
-            Isabel Rodas, Creative Director
-          </p>
-          <div className="mt-6 flex gap-4 text-sm text-lightgray/70">
-            <a href="#" className="hover:text-hivis">LinkedIn</a>
-            <a href="#" className="hover:text-hivis">YouTube</a>
-            <a href="#" className="hover:text-hivis">Instagram</a>
-          </div>
+          <p className="mt-4 text-sm font-medium text-white">Isabel Rodas, Creative Director</p>
         </div>
 
-        {cols.map((c) => (
-          <div key={c.title}>
-            <h3 className="text-sm font-semibold tracking-wider text-white uppercase">{c.title}</h3>
-            <ul className="mt-5 space-y-3">
-              {c.items.map((i) => (
-                <li key={i}>
-                  <a href="#" className="text-sm leading-[1.7] text-lightgray/70 hover:text-hivis">
-                    {i}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div>
+          <h3 className="text-sm font-semibold tracking-wider text-white uppercase">Explore</h3>
+          <ul className="mt-5 space-y-3">
+            {nav.map((n) => (
+              <li key={n.href}>
+                <a href={n.href} className="text-sm text-white/75 hover:text-sky">
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-sm font-semibold tracking-wider text-white uppercase">Contact</h3>
+          <ul className="mt-5 space-y-3 text-sm">
+            <li>
+              <a href={`mailto:${email}`} className="text-white/75 hover:text-sky">
+                {email}
+              </a>
+            </li>
+            <li>
+              <a href={linkedinUrl} target="_blank" rel="noreferrer" className="text-white/75 hover:text-sky">
+                LinkedIn
+              </a>
+            </li>
+            <li className="text-white/75">English · Español</li>
+          </ul>
+        </div>
       </div>
 
-      <div className="mx-auto mt-16 max-w-[1200px] border-t border-deepsteel pt-8">
-        <p className="text-xs text-mediumgray">
+      <div className="mx-auto mt-14 max-w-[1200px] border-t border-white/15 pt-8">
+        <p className="text-xs text-white/60">
           © {new Date().getFullYear()} IsaCreativeClick. All rights reserved.
         </p>
       </div>

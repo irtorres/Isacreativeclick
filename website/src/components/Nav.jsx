@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 
 const links = [
-  { label: 'Work', href: '#work' },
   { label: 'Services', href: '#services' },
-  { label: 'Approach', href: '#approach' },
+  { label: 'Work', href: '#work' },
+  { label: 'Process', href: '#process' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -13,7 +13,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80)
+    const onScroll = () => setScrolled(window.scrollY > 20)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -21,17 +21,13 @@ export default function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[1000] transition-all duration-[250ms] ${
-        scrolled ? 'bg-nightyard/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-[1000] bg-white/95 backdrop-blur-md transition-shadow duration-[250ms] ${
+        scrolled ? 'shadow-[0_1px_0_#DCE4EE,0_6px_20px_rgba(11,37,69,0.06)]' : ''
       }`}
     >
-      <div
-        className={`mx-auto flex max-w-[1440px] items-center justify-between px-6 transition-all duration-[250ms] ${
-          scrolled ? 'h-[60px]' : 'h-[60px] md:h-[72px]'
-        }`}
-      >
-        <a href="#top" className="font-serif text-xl text-white md:text-2xl">
-          Isa<span className="text-hivis">Creative</span>Click
+      <div className="mx-auto flex h-[64px] max-w-[1200px] items-center justify-between px-6 md:h-[72px]">
+        <a href="#top" className="font-bold tracking-tight text-xl text-navy md:text-2xl">
+          Isa<span className="text-royal">Creative</span>Click
         </a>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
@@ -39,22 +35,22 @@ export default function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-lightgray/85 transition-colors hover:text-hivis"
+              className="text-[15px] font-medium text-slate transition-colors hover:text-royal"
             >
               {l.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="rounded-lg bg-hivis px-6 py-3 text-sm font-semibold text-nightyard transition-all duration-200 hover:shadow-[0_6px_16px_rgba(245,165,36,0.4)]"
+            className="rounded-lg bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-royal"
           >
-            Book a Consultation
+            Start a Project
           </a>
         </nav>
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="flex h-11 w-11 items-center justify-center text-white lg:hidden"
+          className="flex h-11 w-11 items-center justify-center text-navy lg:hidden"
           aria-expanded={open}
           aria-label="Toggle navigation menu"
         >
@@ -79,14 +75,14 @@ export default function Nav() {
       </div>
 
       {open && (
-        <nav className="bg-nightyard/98 border-t border-deepsteel backdrop-blur-md lg:hidden" aria-label="Mobile">
+        <nav className="border-t border-hairline bg-white lg:hidden" aria-label="Mobile">
           <div className="flex flex-col px-6 py-4">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-deepsteel/60 py-4 text-base font-medium text-lightgray"
+                className="border-b border-hairline py-4 text-base font-medium text-ink"
               >
                 {l.label}
               </a>
@@ -94,9 +90,9 @@ export default function Nav() {
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="mt-6 rounded-lg bg-hivis px-6 py-4 text-center text-base font-semibold text-nightyard"
+              className="mt-6 rounded-lg bg-navy px-6 py-4 text-center text-base font-semibold text-white"
             >
-              Book a Consultation
+              Start a Project
             </a>
           </div>
         </nav>
